@@ -34,7 +34,7 @@ if($('show-cos').checked){output+=line(...p,p[0],Y,'#f280d8',1.5,'4 4')+line(X,Y
 if($('show-sin').checked){output+=line(...p,X,p[1],'#4ce1aa',1.5,'4 4')+line(X,Y,X,p[1],'#4ce1aa',5);if(Math.abs(s)>.13)output+=text(X-28,(Y+p[1])/2,'sen θ','#4ce1aa',12)}
 // The tangent ray is drawn against the vertical line x = 1; a finite clipped segment indicates large values.
 if($('show-tan').checked){const tx=X+R;output+=line(tx,27,tx,470,'#ff786c',1,'4 6');if(Number.isFinite(t)) {const ty=Y-R*t,clippedY=Math.max(29,Math.min(467,ty));output+=line(tx,Y,tx,clippedY,'#ff786c',5)+circle(tx,clippedY,4,'#ff786c');if(Math.abs(ty-clippedY)<.1)output+=line(X,Y,tx,ty,'#ff786c',1.5,'5 6');else output+=text(tx+24,clippedY<Y?42:462,clippedY<Y?'↑':'↓','#ff786c',20)}else output+=text(tx+45,60,'indef.','#ff786c',12)}
-output+=arc(first,28,'#f2dc72',2.5)+line(X,Y,...p,'#fff',3.3)+circle(...p,6,'#fff')+circle(X,Y,3,'#fff');$('dynamic').innerHTML=output;
+output+=arc(first,28,'#f2dc72',2.5)+line(X,Y,...p,'#fff',3.3)+circle(...p,6,'#fff')+circle(X,Y,3,'#fff');{let lbl=(Math.round(angle*10)/10).toString().replace('.',',')+'°',w=lbl.length*8+46,b=xy(first,R+100),bx=Math.min(Math.max(b[0],w/2-36),536-w/2),by=Math.min(Math.max(b[1],-24),524),t=xy(first,R+12),s0=xy(first,R+78),dx=t[0]-s0[0],dy=t[1]-s0[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,h1=[t[0]-ux*9-uy*5,t[1]-uy*9+ux*5],h2=[t[0]-ux*9+uy*5,t[1]-uy*9-ux*5];output+=`<g pointer-events="none"><line x1="${s0[0]}" y1="${s0[1]}" x2="${t[0]-ux*6}" y2="${t[1]-uy*6}" stroke="#f8fafc" stroke-width="2"/><polygon points="${t.join(',')} ${h1.join(',')} ${h2.join(',')}" fill="#f8fafc"/><rect x="${bx-w/2}" y="${by-13}" width="${w}" height="26" rx="8" fill="#f8fafc"/><text x="${bx}" y="${by+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0f19">θ = ${lbl}</text></g>`}$('dynamic').innerHTML=output;
 $('angle-slider').value=angle>=-720&&angle<=1080?angle:angle<-720?-720:1080;
 $('first-value').textContent=fmt(first)+'°';$('first-rad').textContent=rad(first);$('reduction-value').textContent=fmt(alpha)+'°';$('reduction-rad').textContent=rad(alpha);
 for(const [key,v] of [['sin',s],['cos',c],['tan',t]]){$(key+'-exact').textContent=exact(v);$(key+'-decimal').textContent=Number.isFinite(v)?'≈ '+fmt(v):'Divisão por zero'}
@@ -50,6 +50,8 @@ svg.addEventListener('pointermove',e=>{if(dragging)movePointer(e)});svg.addEvent
 $('angle').addEventListener('input',e=>{stop();if(e.target.value.trim()!=='')setAngle(Number(e.target.value))});$('angle-slider').addEventListener('input',e=>{stop();setAngle(Number(e.target.value));$('angle').value=angle});
 for(const id of ['show-sin','show-cos','show-tan','show-first','show-reduction'])$(id).addEventListener('change',update);
 for(const d of [-120,0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360,480,765]){let button=document.createElement('button');button.type='button';button.textContent=d+'°';button.addEventListener('click',()=>{stop();setAngle(d);$('angle').value=d});$('quick').append(button)}
-function animate(ts){if(frameId===null)return;if(lastFrame){setAngle(angle+(ts-lastFrame)*.04);$('angle').value=angle.toFixed(1)}lastFrame=ts;frameId=requestAnimationFrame(animate)}
+function animate(ts){if(frameId===null)return;if(lastFrame){setAngle(angle+(ts-lastFrame)*.015);$('angle').value=angle.toFixed(1)}lastFrame=ts;frameId=requestAnimationFrame(animate)}
 $('animate').addEventListener('click',()=>{if(frameId!==null){stop();return}$('animate').textContent='⏸ Pausar rotação';frameId=requestAnimationFrame(animate)});
 update();
+
+document.getElementById('show-results').addEventListener('change',e=>document.querySelector('.graph-body').classList.toggle('no-results',!e.target.checked));

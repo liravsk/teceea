@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Números racionais — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Operações com números racionais</span></header>
+<main class="tool">
+<section class="panel">
+  <div class="eyebrow">EXPLORAÇÃO VISUAL</div><h1>Operações com frações</h1>
+  <p class="muted">Digite duas frações (numerador e denominador inteiros) e escolha a operação. As barras mostram cada fração como parte de um inteiro.</p>
+  <div class="seg" id="op" style="margin:14px 0"><button data-v="add" class="on">+</button><button data-v="sub">−</button><button data-v="mul">×</button><button data-v="div">÷</button></div>
+  <div class="inline-eq" style="font-size:1.3rem">
+    <span style="display:inline-flex;flex-direction:column;gap:4px"><input id="n1" value="1" inputmode="numeric"><input id="d1" value="2" inputmode="numeric"></span>
+    <b id="opsym" style="font-size:1.6rem;margin:0 6px">+</b>
+    <span style="display:inline-flex;flex-direction:column;gap:4px"><input id="n2" value="1" inputmode="numeric"><input id="d2" value="3" inputmode="numeric"></span>
+    <b style="font-size:1.6rem;margin:0 6px">=</b>
+    <span class="big-result" id="res" style="margin:0"></span>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="tool-main">
+    <div><svg id="bars" class="viz" viewBox="0 0 600 260"></svg></div>
+    <div><div class="cards" id="cards"></div></div>
+  </div>
+</section>
+<section class="panel"><div class="eyebrow">ENTENDA O PROCESSO</div><h2>Resolução passo a passo</h2><ol class="steps-list" id="steps"></ol></section>
+</main>
+<footer>Math • Ferramentas de estudo em matemática</footer>
+<script src="../shared/common.js"></script><script src="script.js"></script></body></html>

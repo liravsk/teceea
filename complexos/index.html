@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Números complexos — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Números complexos</span></header>
+<main class="tool">
+<section class="panel">
+  <div class="eyebrow">EXPLORAÇÃO VISUAL</div><h1>Plano de Argand-Gauss</h1>
+  <p class="muted">Arraste os pontos <b>z₁</b> e <b>z₂</b> ou digite os valores. Escolha a operação e veja o resultado no plano, na forma algébrica e na forma trigonométrica.</p>
+  <div class="seg" id="op" style="margin:14px 0">
+    <button data-v="add" class="on">z₁ + z₂</button><button data-v="sub">z₁ − z₂</button><button data-v="mul">z₁ · z₂</button><button data-v="div">z₁ ÷ z₂</button><button data-v="conj">conjugado z̄₁</button><button data-v="pow">potência z₁ⁿ</button><button data-v="root">raízes ⁿ√z₁</button>
+  </div>
+  <div class="tool-main">
+    <div>
+      <svg id="plane" class="viz" aria-label="Plano complexo interativo"></svg>
+      <div class="legend" style="margin-top:10px"><span><i style="background:var(--reduction)"></i>z₁</span><span><i style="background:var(--cos)"></i>z₂</span><span><i style="background:var(--first)"></i>Resultado</span><span><i style="background:var(--muted)"></i>Eixo real (Re) e imaginário (Im)</span></div>
+    </div>
+    <div>
+      <div class="sub" style="margin-top:0">Valores</div>
+      <div class="inline-eq">z₁ = <input id="a1" value="3" inputmode="decimal"> + <input id="b1" value="2" inputmode="decimal"> i</div>
+      <div class="inline-eq" id="z2row">z₂ = <input id="a2" value="1" inputmode="decimal"> + <input id="b2" value="-2" inputmode="decimal"> i</div>
+      <div class="inline-eq" id="nrow" hidden>n = <input id="n" value="3" inputmode="numeric"></div>
+      <div class="eyebrow" style="margin-top:16px">RESULTADO</div>
+      <div class="big-result" id="result"></div>
+      <div class="cards">
+        <article class="metric"><span>z₁</span><strong class="color-reduction" id="z1-alg"></strong><small id="z1-pol"></small></article>
+        <article class="metric" id="z2-card"><span>z₂</span><strong class="color-cos" id="z2-alg"></strong><small id="z2-pol"></small></article>
+        <article class="metric"><span>Módulo do resultado |w|</span><strong class="color-first" id="r-mod"></strong><small id="r-mod-n"></small></article>
+        <article class="metric"><span>Argumento do resultado θ</span><strong class="color-first" id="r-arg"></strong><small id="r-arg-n"></small></article>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tool-2col">
+<section class="panel"><div class="eyebrow">ENTENDA O PROCESSO</div><h2>Resolução passo a passo</h2><ol class="steps-list" id="steps"></ol></section>
+<section class="panel"><div class="eyebrow">RESUMO</div><h2>Formas de um número complexo</h2>
+  <ol class="steps-list">
+    <li><b>Forma algébrica:</b> z = a + bi, com a = Re(z) e b = Im(z), e i² = −1.</li>
+    <li><b>Módulo:</b> |z| = ρ = √(a² + b²), a distância até a origem.</li>
+    <li><b>Argumento:</b> θ, o ângulo com o eixo real: cos θ = a/ρ e sen θ = b/ρ.</li>
+    <li><b>Forma trigonométrica:</b> z = ρ(cos θ + i·sen θ).</li>
+    <li><b>Multiplicação:</b> multiplica os módulos e soma os argumentos. <b>Divisão:</b> divide os módulos e subtrai os argumentos.</li>
+    <li><b>De Moivre:</b> zⁿ = ρⁿ(cos nθ + i·sen nθ). As n raízes têm módulo ⁿ√ρ e argumentos (θ + 2kπ)/n.</li>
+  </ol>
+</section>
+</div>
+</main>
+<footer>Math • Ferramentas de estudo em matemática</footer>
+<script src="../shared/common.js"></script><script src="script.js"></script></body></html>

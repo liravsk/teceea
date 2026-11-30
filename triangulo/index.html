@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triângulo retângulo — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Trigonometria no triângulo retângulo</span></header>
+<main class="tool">
+<section class="panel">
+  <div class="eyebrow">EXPLORAÇÃO VISUAL</div><h1>Triângulo retângulo</h1>
+  <p class="muted">Arraste o vértice <b>B</b> para mudar o triângulo, ou resolva um triângulo informando dois dados ao lado.</p>
+  <div class="tool-main">
+    <div>
+      <svg id="tri" class="viz" aria-label="Triângulo retângulo interativo"></svg>
+      <div class="legend" style="margin-top:10px"><span><i style="background:var(--sin)"></i>Cateto oposto a α</span><span><i style="background:var(--cos)"></i>Cateto adjacente a α</span><span><i style="background:var(--first)"></i>Hipotenusa</span><span><i style="background:var(--reduction)"></i>Ângulo α</span></div>
+    </div>
+    <div class="results">
+      <div class="eyebrow">RESULTADOS EM TEMPO REAL</div><h2>Razões trigonométricas de α</h2>
+      <div class="cards">
+        <article class="metric"><span>sen α = oposto ÷ hipotenusa</span><strong class="color-sin" id="r-sin"></strong><small id="r-sin-n"></small></article>
+        <article class="metric"><span>cos α = adjacente ÷ hipotenusa</span><strong class="color-cos" id="r-cos"></strong><small id="r-cos-n"></small></article>
+        <article class="metric"><span>tan α = oposto ÷ adjacente</span><strong class="color-tan" id="r-tan"></strong><small id="r-tan-n"></small></article>
+        <article class="metric"><span>Ângulos</span><strong class="color-reduction" id="r-ang"></strong><small id="r-ang-n"></small></article>
+        <article class="metric"><span>Pitágoras</span><strong class="color-first" id="r-pit"></strong><small id="r-pit-n"></small></article>
+        <article class="metric"><span>Área e perímetro</span><strong id="r-area"></strong><small id="r-per"></small></article>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">RESOLVER TRIÂNGULO</div><h2>Informe dois dados</h2>
+  <p class="hint">Preencha exatamente dois campos (pelo menos um deve ser um lado). Use vírgula ou ponto para decimais.</p>
+  <div class="fields">
+    <label class="field">Cateto oposto a α<input id="in-a" inputmode="decimal"></label>
+    <label class="field">Cateto adjacente a α<input id="in-b" inputmode="decimal"></label>
+    <label class="field">Hipotenusa<input id="in-c" inputmode="decimal"></label>
+    <label class="field">Ângulo α (graus)<input id="in-alpha" inputmode="decimal"></label>
+  </div>
+  <div class="err" id="solve-err"></div>
+  <ol class="steps-list" id="solve-steps"></ol>
+</section>
+<section class="panel">
+  <div class="eyebrow">ENTENDA</div><h2>Como funciona</h2>
+  <ol class="steps-list" id="steps"></ol>
+  <div class="formula" style="margin-top:12px">SOH-CAH-TOA: sen = O/H · cos = A/H · tan = O/A</div>
+</section>
+</div>
+</main>
+<footer>Math • Ferramentas de estudo em matemática</footer>
+<script src="../shared/common.js"></script><script src="script.js"></script></body></html>

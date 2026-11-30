@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proporcionalidade e porcentagem — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Proporcionalidade, regra de três e porcentagem</span></header>
+<main class="tool">
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">REGRA DE TRÊS SIMPLES</div><h1>Regra de três</h1>
+  <div class="seg" id="kind" style="margin:10px 0"><button data-v="dir" class="on">Diretamente proporcional</button><button data-v="inv">Inversamente proporcional</button></div>
+  <div class="fields" style="grid-template-columns:1fr 1fr">
+    <label class="field">Nome da grandeza 1<input id="g1" value="Pães"></label>
+    <label class="field">Nome da grandeza 2<input id="g2" value="Preço (R$)"></label>
+    <label class="field">Valor 1<input id="a" value="4" inputmode="decimal"></label>
+    <label class="field">Valor correspondente<input id="b" value="10" inputmode="decimal"></label>
+    <label class="field">Novo valor<input id="c" value="10" inputmode="decimal"></label>
+    <label class="field">x (calculado)<input id="x" disabled></label>
+  </div>
+  <div class="err" id="err"></div>
+  <svg id="arrows" class="viz" viewBox="0 0 420 150" style="max-width:420px;margin:6px auto 12px"></svg>
+  <ol class="steps-list" id="steps"></ol>
+  <p class="hint"><b>Como saber o tipo?</b> Pergunte: se uma grandeza aumenta, a outra aumenta também (direta) ou diminui (inversa)? Ex.: mais pães → maior preço (direta); mais operários → menos dias de obra (inversa).</p>
+</section>
+<section class="panel">
+  <div class="eyebrow">PORCENTAGEM</div><h1>Porcentagem</h1>
+  <div class="seg" id="pk" style="margin:10px 0"><button data-v="of" class="on">p% de um valor</button><button data-v="inc">Aumento</button><button data-v="dec">Desconto</button><button data-v="var">Variação %</button><button data-v="which">Que % é?</button></div>
+  <div class="fields" style="grid-template-columns:1fr 1fr">
+    <label class="field" id="l1">Porcentagem (%)<input id="p1" value="25" inputmode="decimal"></label>
+    <label class="field" id="l2">Valor<input id="p2" value="80" inputmode="decimal"></label>
+  </div>
+  <div class="err" id="perr"></div>
+  <div class="big-result" id="pres"></div>
+  <svg id="bar" class="viz" viewBox="0 0 420 70" style="margin-bottom:12px"></svg>
+  <ol class="steps-list" id="psteps"></ol>
+</section>
+</div>
+</main>
+<footer>Math • Ferramentas de estudo em matemática</footer>
+<script src="../shared/common.js"></script><script src="script.js"></script></body></html>

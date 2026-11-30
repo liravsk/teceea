@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistemas lineares — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Sistemas lineares do 1º grau</span></header>
+<main class="tool">
+<section class="panel">
+  <div class="eyebrow">EXPLORAÇÃO VISUAL</div><h1>Sistemas lineares 2 × 2</h1>
+  <p class="muted">Cada equação é uma reta. A solução do sistema é o ponto onde as duas retas se cruzam.</p>
+  <div class="inline-eq"><b style="color:var(--reduction)">(I)</b> <input id="a1" value="1" inputmode="decimal"> x + <input id="b1" value="1" inputmode="decimal"> y = <input id="c1" value="5" inputmode="decimal"></div>
+  <div class="inline-eq"><b style="color:var(--cos)">(II)</b> <input id="a2" value="2" inputmode="decimal"> x + <input id="b2" value="-1" inputmode="decimal"> y = <input id="c2" value="1" inputmode="decimal"></div>
+  <div class="err" id="err"></div>
+  <div class="tool-main">
+    <div>
+      <svg id="plot" class="viz" aria-label="Gráfico das duas retas"></svg>
+      <div class="legend" style="margin-top:10px"><span><i style="background:var(--reduction)"></i>Equação (I)</span><span><i style="background:var(--cos)"></i>Equação (II)</span><span><i style="background:var(--first)"></i>Solução</span></div>
+    </div>
+    <div>
+      <div class="eyebrow">SOLUÇÃO</div>
+      <div class="big-result" id="result"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
+</section>
+<section class="panel"><div class="eyebrow">ENTENDA O PROCESSO</div><h2>Resolução passo a passo</h2>
+  <div class="seg" id="method" style="margin-bottom:12px"><button data-v="sub" class="on">Substituição</button><button data-v="add">Adição</button><button data-v="cramer">Cramer (determinantes)</button></div>
+  <ol class="steps-list" id="steps"></ol></section>
+</main>
+<footer>Math • Ferramentas de estudo em matemática</footer>
+<script src="../shared/common.js"></script><script src="script.js"></script></body></html>

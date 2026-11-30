@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notação científica — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Notação científica</span></header>
+<main class="tool">
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">CONVERSOR</div><h1>Número ↔ notação científica</h1>
+  <p class="muted">Um número está em notação científica quando escrito como <b>a × 10ⁿ</b>, com 1 ≤ |a| < 10 e n inteiro.</p>
+  <label class="field">Digite um número (ex.: 0,00045 · 3200000 · 6,02e23)<input id="num" value="0,00045" inputmode="decimal"></label>
+  <div class="err" id="err1"></div>
+  <div class="big-result" id="conv"></div>
+  <div id="ruler" class="mono" style="font-size:1.25rem;letter-spacing:.06em;overflow-wrap:anywhere;margin-bottom:10px"></div>
+  <ol class="steps-list" id="steps1"></ol>
+</section>
+<section class="panel">
+  <div class="eyebrow">OPERAÇÕES</div><h1>Calcular com potências de 10</h1>
+  <div class="seg" id="op" style="margin:10px 0"><button data-v="mul" class="on">×</button><button data-v="div">÷</button><button data-v="add">+</button><button data-v="sub">−</button></div>
+  <div class="inline-eq"><input id="m1" value="3,2" inputmode="decimal"> × 10^ <input id="e1" value="5" inputmode="numeric"></div>
+  <div class="inline-eq"><input id="m2" value="4" inputmode="decimal"> × 10^ <input id="e2" value="-3" inputmode="numeric"></div>
+  <div class="err" id="err2"></div>
+  <div class="big-result" id="res2"></div>
+  <ol class="steps-list" id="steps2"></ol>
+</section>
+</div>
+<section class="panel"><div class="eyebrow">LEMBRE</div><h2>Regras</h2>
+  <ol class="steps-list">
+    <li><b>Multiplicação:</b> multiplique os números e <b>some</b> os expoentes: (a·10ᵐ)(b·10ⁿ) = (a·b)·10ᵐ⁺ⁿ.</li>
+    <li><b>Divisão:</b> divida os números e <b>subtraia</b> os expoentes: (a·10ᵐ) ÷ (b·10ⁿ) = (a÷b)·10ᵐ⁻ⁿ.</li>
+    <li><b>Adição e subtração:</b> primeiro iguale os expoentes (escreva os dois com a mesma potência de 10), depois some ou subtraia os números.</li>
+    <li><b>Ajuste final:</b> se o número ficar ≥ 10 ou &lt; 1, mova a vírgula e corrija o expoente: cada casa para a esquerda soma 1 ao expoente; para a direita, subtrai 1.</li>
+    <li><b>Na calculadora:</b> use a tecla <b>EXP</b> ou <b>×10ˣ</b>: 3,2 × 10⁵ é digitado como 3,2 EXP 5.</li>
+  </ol>
+</section>
+</main>
+<footer>Math • Ferramentas de estudo em matemática</footer>
+<script src="../shared/common.js"></script><script src="script.js"></script></body></html>

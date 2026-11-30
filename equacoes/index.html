@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equações do 1º e 2º grau — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Equações do 1º e 2º grau</span></header>
+<main class="tool">
+<section class="panel">
+  <div class="eyebrow">EXPLORAÇÃO VISUAL</div><h1>Equações do 1º e 2º grau</h1>
+  <p class="muted">Digite os coeficientes. A solução da equação são os pontos onde o gráfico corta o eixo x.</p>
+  <div class="seg" id="kind" style="margin:14px 0"><button data-v="1" class="on">1º grau</button><button data-v="2">2º grau</button></div>
+  <div class="inline-eq" id="eq1"><input id="a1" value="2" inputmode="decimal"> x + <input id="b1" value="-6" inputmode="decimal"> = <input id="c1" value="0" inputmode="decimal"></div>
+  <div class="inline-eq" id="eq2" hidden><input id="a2" value="1" inputmode="decimal"> x² + <input id="b2" value="-2" inputmode="decimal"> x + <input id="c2" value="-3" inputmode="decimal"> = 0</div>
+  <div class="err" id="err"></div>
+  <div class="tool-main">
+    <div>
+      <svg id="plot" class="viz" aria-label="Gráfico da equação"></svg>
+      <div class="legend" style="margin-top:10px"><span><i style="background:var(--first)"></i>Gráfico</span><span><i style="background:var(--sin)"></i>Raízes (solução)</span><span id="lg-v"><i style="background:var(--cos)"></i>Vértice</span></div>
+    </div>
+    <div>
+      <div class="eyebrow">SOLUÇÃO</div>
+      <div class="big-result" id="result"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
+</section>
+<section class="panel"><div class="eyebrow">ENTENDA O PROCESSO</div><h2>Resolução passo a passo</h2><ol class="steps-list" id="steps"></ol></section>
+</main>
+<footer>Math • Ferramentas de estudo em matemática</footer>
+<script src="../shared/common.js"></script><script src="script.js"></script></body></html>

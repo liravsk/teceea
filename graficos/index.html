@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gráficos das funções trigonométricas — Math</title><link rel="stylesheet" href="../trigonometria/style.css"><script src="../theme.js"></script><link rel="stylesheet" href="style.css"></head>
+<body><header class="topbar"><a href="../" class="brand">∑ <span>math</span></a><span>Gráficos das funções trigonométricas</span></header>
+<main class="layout g-layout">
+<section class="panel">
+  <div class="eyebrow">EXPLORAÇÃO VISUAL</div><h1>Gráficos: amplitude e frequência</h1>
+  <p class="muted">Digite uma função no campo f(x) ou escolha sen, cos ou tan e veja o gráfico mudar.</p>
+  <div class="g-body">
+    <div class="g-col">
+      <div class="g-formula" id="formula"></div><div class="custom-fn"><label for="custom">Digite uma função: <b>f(x) =</b></label><input id="custom" type="text" placeholder="ex.: 2sen(3x) + 1, cos(x)^2, x/2" autocomplete="off" spellcheck="false"><span id="custom-err"></span></div>
+      <canvas id="plot" aria-label="Gráfico da função trigonométrica"></canvas>
+      <div class="legend"><span><i style="background:#f5d978"></i>f(x)</span><span><i style="background:#71b9ff"></i>Função base</span><span><i style="background:var(--sin)"></i>Amplitude</span><span><i style="background:var(--cos)"></i>Um período</span></div>
+    </div>
+    <div class="results">
+      <div class="eyebrow">RESULTADOS EM TEMPO REAL</div><h2>Características</h2>
+      <div class="cards">
+        <article class="metric"><span>Amplitude</span><strong class="color-sin" id="r-amp"></strong><small id="r-amp-n"></small></article>
+        <article class="metric"><span>Período</span><strong class="color-cos" id="r-per"></strong><small id="r-per-n"></small></article>
+        <article class="metric"><span>Frequência</span><strong class="color-first" id="r-freq"></strong><small>ciclos por unidade de x</small></article>
+        <article class="metric"><span>Imagem</span><strong id="r-img"></strong><small id="r-img-n"></small></article>
+        <article class="metric"><span>Deslocamento horizontal</span><strong class="color-reduction" id="r-phase"></strong><small id="r-phase-n"></small></article>
+        <article class="metric"><span>Deslocamento vertical</span><strong class="color-tan" id="r-vert"></strong><small id="r-vert-n"></small></article>
+      </div>
+    </div>
+  </div>
+  <div class="g-controls">
+    <div class="ctrl-group">
+      <div class="controls-title">Função</div>
+      <div class="seg" id="fn"><button data-fn="sin" class="on">sen</button><button data-fn="cos">cos</button><button data-fn="tan">tan</button></div>
+      <div class="controls-title" style="margin-top:16px">Exibir</div>
+      <div class="toggles g-toggles"><label><input id="show-base" type="checkbox" checked>Função base</label><label><input id="show-marks" type="checkbox" checked>Marcações</label></div>
+    </div>
+    <div class="ctrl-group fn-help">
+      <div class="controls-title">Como usar o campo f(x)</div>
+      <ul>
+        <li>Digite a função no campo acima do gráfico; ela é desenhada enquanto você escreve. Apague o campo para voltar a sen(x).</li>
+        <li><b>Variável:</b> <code>x</code> &nbsp; <b>Constantes:</b> <code>π</code> ou <code>pi</code>, <code>e</code> &nbsp; <b>Decimais:</b> <code>0,5</code> ou <code>0.5</code></li>
+        <li><b>Operações:</b> <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>^</code> (potência) e parênteses. O <code>*</code> pode ser omitido: <code>2x</code>, <code>3(x+1)</code>, <code>2sen(x)</code>.</li>
+        <li><b>Funções</b> (sempre com parênteses): <code>sen</code>, <code>cos</code>, <code>tan</code>, <code>sec</code>, <code>cossec</code>, <code>cotg</code>, <code>raiz</code>, <code>abs</code>, <code>ln</code>, <code>log</code>, <code>exp</code>.</li>
+        <li><b>Exemplos:</b> <code>2sen(3x) + 1</code> · <code>cos(x - π/4)</code> · <code>sen(x)^2</code> · <code>tan(x/2)</code></li>
+      </ul>
+    </div><div hidden>
+      <label>A <em>amplitude</em><input id="A" type="range" min="-4" max="4" step="0.1" value="1"><output id="A-v"></output></label>
+      <label>B <em>frequência angular</em><input id="B" type="range" min="0.1" max="5" step="0.1" value="1"><output id="B-v"></output></label>
+      <label>C <em>fase (× π)</em><input id="C" type="range" min="-2" max="2" step="0.125" value="0"><output id="C-v"></output></label>
+      <label>D <em>deslocamento vertical</em><input id="D" type="range" min="-3" max="3" step="0.1" value="0"><output id="D-v"></output></label>
+    
+      <button id="animate" type="button">▶ Animar fase</button>
+      <button id="reset" type="button" class="ghost">↺ Restaurar padrão</button>
+    </div>
+  </div>
+</section>
+<section class="panel steps" hidden><div class="eyebrow">ENTENDA O PROCESSO</div><h2>O que cada parâmetro faz</h2><ol id="steps-list"></ol></section>
+</main>
+<footer>Math • Ferramentas de estudo em matemática • HTML, CSS e JavaScript</footer>
+<script src="script.js" defer></script></body></html>

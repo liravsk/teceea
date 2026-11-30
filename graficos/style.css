@@ -1,0 +1,23 @@
+.g-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:none}.g-layout>.panel{grid-area:auto}
+.g-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.7fr);gap:20px;align-items:center;margin-top:10px}
+.g-col{min-width:0}
+#plot{display:block;width:100%;height:420px;background:#0b1321;border:1px solid var(--border);border-radius:12px;margin-bottom:12px}
+.g-formula{font-size:1.3rem;font-weight:700;text-align:center;margin:6px 0 12px;color:#f5d978;font-family:Cambria,Georgia,serif}
+.formula-inline{color:#f5d978;font-weight:600}
+.g-controls{display:grid;grid-template-columns:.8fr 1.6fr .7fr;gap:24px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border);align-items:start}
+.g-controls .controls-title{margin:0 0 10px}
+.seg{display:flex;gap:6px}
+.seg button,#reset{background:#212c3e;color:var(--text);border:1px solid #3b4a61;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:.95rem}
+.seg button.on{background:#86bbff;color:#09101d;border-color:#86bbff;font-weight:700}
+.g-toggles{grid-template-columns:1fr}
+.sliders{display:grid;gap:10px}
+.sliders label{display:grid;grid-template-columns:18px 150px minmax(0,1fr) 56px;align-items:center;gap:12px;font-weight:700}
+.sliders em{font-style:normal;font-weight:400;color:var(--muted);font-size:.78rem}
+.sliders input[type=range]{margin:0}
+.sliders output{text-align:right;font-variant-numeric:tabular-nums;color:#f5d978}
+.g-controls #animate{margin:0 0 10px}
+#reset{width:100%;padding:12px}
+@media(max-width:860px){.g-body,.g-controls{grid-template-columns:1fr}#plot{height:300px}.sliders label{grid-template-columns:18px 1fr 56px}.sliders label input{grid-column:1/-1;grid-row:2}}
+.custom-fn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:.88rem;color:var(--muted)}.custom-fn b{color:#f8fafc}#custom{flex:1;min-width:200px;background:#101622;color:var(--text);border:1px solid #46546c;border-radius:8px;padding:9px 12px;font-size:1rem;font-family:Cambria,Georgia,serif}#custom.bad{border-color:#ff786c}#custom-err{color:#ff786c;font-size:.8rem;flex-basis:100%}
+.g-body.typed{grid-template-columns:1fr}.g-body.typed .results{display:none}
+@media(min-width:861px){.g-controls{grid-template-columns:.6fr 2fr}}.fn-help ul{margin:0;padding-left:18px;color:#dce5ef;font-size:.86rem;line-height:1.7}.fn-help code{background:#101827;border:1px solid #2a3547;border-radius:5px;padding:1px 6px;color:#f5d978;font-size:.85rem}
