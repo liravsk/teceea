@@ -10,30 +10,89 @@ const ZN = [['Zona 1', 'var(--sin)', 'imperceptível'], ['Zona 2', '#7fa9ff', 'p
 
 function zoneOf(mA, ms) { if (mA < 0.5) return 0; if (mA < curveAt(B, ms)) return 1; if (mA < curveAt(C1, ms)) return 2; return 3; }
 
+const PATHS = {
+  mm: { n: 'mão → mão', F: 0.4, Ri: 500, feet: false },
+  ep: { n: 'mão esquerda → pés', F: 1.0, Ri: 500, feet: true },
+  dp: { n: 'mão direita → pés', F: 0.8, Ri: 500, feet: true },
+  ap: { n: 'duas mãos → pés', F: 1.0, Ri: 250, feet: true }
+};
 function sim() {
-  const V = +$('v').value, R = +$('pele').value * +$('perc').value, t = +$('t').value, ms = t * 1000;
-  $('to').textContent = fmt(t, 2) + ' s';
-  const mA = V / R * 1000, z = zoneOf(mA, ms), heart = $('perc').selectedIndex !== 0 || true;
-  $('res').innerHTML = `I = <b>${fmt(mA, 1)} mA</b> por ${fmt(t, 2)} s → <span style="color:${ZN[z][1]}">${ZN[z][0]}: ${ZN[z][2]}</span>`;
-  $('steps').innerHTML = li([`Resistência do corpo no percurso: R ≈ ${fmt(R, 0)} Ω.`, `Lei de Ohm: I = V ÷ R = ${V} ÷ ${fmt(R, 0)} = ${fmt(V / R, 4)} A = <b>${fmt(mA, 1)} mA</b>.`, z === 3 ? 'O DR de 30 mA desligaria o circuito em menos de 0,3 s, reduzindo muito o risco (se a corrente fosse para a terra).' : z === 2 ? 'Mesmo sem fibrilação, a contração pode impedir a vítima de se soltar, prolongando o tempo de exposição.' : 'Dentro dos limites considerados não perigosos para esse tempo.']);
-  drawBody(mA, z); drawZones(mA, ms, z);
+  const V = +$('v').value, Rp = +$('pele').value, P = PATHS[$('perc').value], Rc = P.feet ? +$('calc').value : 0;
+  $('calf').style.opacity = P.feet ? 1 : .45; $('calc').disabled = !P.feet;
+  const Rpe = P.feet ? (Rp / 2) : Rp; // pés: área de contato maior (dois pés)
+  const Rm = $('perc').value === 'ap' ? Rp / 2 : Rp; // duas mãos em paralelo
+  const R = Rm + P.Ri + Rpe + Rc, I = V / R * 1000, Ieq = I * P.F;
+  let t = +$('t').value, dr = $('dr').checked, drTrip = dr && I >= 30;
+  if (drTrip) t = Math.min(t, I >= 150 ? 0.04 : 0.3);
+  $('to').textContent = fmt(+$('t').value, 2) + ' s';
+  const ms = t * 1000, z = zoneOf(Ieq, ms);
+  $('res').innerHTML = `I = <b>${fmt(I, 1)} mA</b> · ${fmt(t, 2)} s → <span style="color:${ZN[z][1]}">${ZN[z][0]}: ${ZN[z][2]}</span>`;
+  const st = [
+    `Resistências em série: pele na entrada ${fmt(Rm, 0)} Ω + interna ${fmt(P.Ri, 0)} Ω${P.feet ? ` + pele dos pés ${fmt(Rpe, 0)} Ω + calçado/piso ${fmt(Rc, 0)} Ω` : ` + pele na saída ${fmt(Rp, 0)} Ω`} = <b>${fmt(P.feet ? R : R + Rp - Rpe, 0)} Ω</b>.`,
+  ];
+  const Rt = P.feet ? R : Rm + P.Ri + Rp, It = V / Rt * 1000, Ie = It * P.F;
+  // recompute for mão-mão (saída também é mão)
+  const zz = zoneOf(Ie, ms);
+  st.push(`Lei de Ohm: I = V ÷ R = ${V} ÷ ${fmt(Rt, 0)} = <b>${fmt(It, 1)} mA</b>.`);
+  st.push(`Fator de coração do percurso ${P.n}: F = ${fmt(P.F, 1)} → corrente equivalente = ${fmt(It, 1)} × ${fmt(P.F, 1)} = <b>${fmt(Ie, 1)} mA</b>.`);
+  if (dr) st.push(It >= 30 ? `O DR detecta a fuga de ${fmt(It, 0)} mA (> 30 mA) e desliga em <b>${It >= 150 ? '40 ms' : '300 ms'}</b>, limitando o tempo de exposição.` : `A corrente (${fmt(It, 1)} mA) fica abaixo de 30 mA: o DR não precisa atuar.`);
+  else st.push(zz === 3 ? 'Sem DR, o contato só termina quando a vítima se solta, e na zona 3/4 ela pode não conseguir. Marque o DR para comparar.' : zz === 2 ? 'A contração muscular pode impedir a vítima de soltar, prolongando o choque.' : 'Dentro dos limites considerados não perigosos para esse tempo.');
+  $('res').innerHTML = `I = <b>${fmt(It, 1)} mA</b> · ${fmt(t, 2)} s${drTrip ? ' (DR atuou)' : ''} → <span style="color:${ZN[zz][1]}">${ZN[zz][0]}: ${ZN[zz][2]}</span>`;
+  $('steps').innerHTML = li(st);
+  drawBody(It, zz, P, drTrip, dr); drawEq(V, P, Rm, Rp, Rpe, Rc, It); drawZones(Ie, ms, zz, dr);
 }
 
-function drawBody(mA, z) {
-  const p = $('perc').selectedIndex, col = ZN[z][1];
-  const fig = `<g style="stroke:var(--text)" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="210" cy="55" r="22"/><line x1="210" y1="77" x2="210" y2="180"/><line x1="210" y1="100" x2="140" y2="140"/><line x1="210" y1="100" x2="280" y2="140"/><line x1="210" y1="180" x2="175" y2="265"/><line x1="210" y1="180" x2="245" y2="265"/></g>`;
-  const paths = [['M140 140 L210 100 L280 140', [140, 140], [280, 140]], ['M140 140 L210 100 L210 180 L175 265 M210 180 L245 265', [140, 140], [210, 275]], ['M140 140 L210 100 L210 125', [140, 140], [210, 125]]];
-  const [d, a, b] = paths[p], dur = Math.max(.3, 6 / Math.max(mA, 1));
-  const src = `<rect x="40" y="125" width="70" height="30" rx="6" style="fill:var(--tan);fill-opacity:.25;stroke:var(--tan)"/>${T(75, 145, '⚡ ' + $('v').value + ' V', 'var(--tan)', 'middle', 12, 700)}<line x1="110" y1="140" x2="${a[0]}" y2="${a[1]}" style="stroke:var(--tan)" stroke-width="3"/>`;
-  const dst = p === 0 ? `<rect x="310" y="125" width="70" height="30" rx="6" style="fill:var(--muted);fill-opacity:.2;stroke:var(--muted)"/>${T(345, 145, 'massa / 0 V', 'var(--muted)', 'middle', 11)}<line x1="280" y1="140" x2="310" y2="140" style="stroke:var(--muted)" stroke-width="3"/>`
-    : `<line x1="120" y1="282" x2="300" y2="282" style="stroke:var(--muted)" stroke-width="3"/>${T(210, 298, 'terra', 'var(--muted)', 'middle', 11)}`;
-  const heart = p === 2 || p === 1 ? `<path d="M210 128 c-12 -14 -26 0 -14 12 l14 12 l14 -12 c12 -12 -2 -26 -14 -12z" style="fill:${z === 3 ? 'var(--tan)' : '#e57373'}">${z === 3 ? '<animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.08;0.95;1.1;1" dur=".25s" repeatCount="indefinite"/>' : ''}</path>` : '';
-  let dots = `<path id="bp" d="${d}" fill="none" stroke="none"/><path d="${d}" fill="none" style="stroke:${col}" stroke-width="9" stroke-opacity=".35" stroke-linecap="round"/>`;
-  if (mA >= 0.5) for (let k = 0; k < 8; k++) dots += `<circle r="4" style="fill:${col}"><animateMotion dur="${dur}s" begin="-${dur * k / 8}s" repeatCount="indefinite"><mpath href="#bp"/></animateMotion></circle>`;
-  $('body').innerHTML = src + dst + fig + dots + heart + T(210, 22, `${fmt(mA, 1)} mA`, col, 'middle', 16, 800);
+function drawBody(mA, z, P, drTrip, dr) {
+  const k = $('perc').value, col = ZN[z][1], skin = 'var(--muted)';
+  // pontos do corpo
+  const H = { lh: [120, 175], rh: [300, 175], ls: [182, 105], rs: [238, 105], ch: [210, 140], hip: [210, 205], lf: [180, 290], rf: [240, 290] };
+  const fig = `<g fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:${skin}">
+    <path d="M182 105 L150 140 L120 175" stroke-width="15"/><path d="M238 105 L270 140 L300 175" stroke-width="15"/>
+    <path d="M196 210 L188 250 L180 290" stroke-width="18"/><path d="M224 210 L232 250 L240 290" stroke-width="18"/></g>
+    <rect x="180" y="95" width="60" height="120" rx="22" style="fill:${skin}"/><circle cx="210" cy="68" r="22" style="fill:${skin}"/>
+    <circle cx="120" cy="175" r="9" style="fill:${skin}"/><circle cx="300" cy="175" r="9" style="fill:${skin}"/>`;
+  const pathsD = {
+    mm: 'M120 175 L150 140 L182 105 L210 125 L238 105 L270 140 L300 175',
+    ep: 'M300 175 L270 140 L238 105 L210 140 L210 205 L196 210 L188 250 L180 290 M210 205 L224 210 L232 250 L240 290',
+    dp: 'M120 175 L150 140 L182 105 L210 140 L210 205 L196 210 L188 250 L180 290 M210 205 L224 210 L232 250 L240 290',
+    ap: 'M120 175 L150 140 L182 105 L210 140 M300 175 L270 140 L238 105 L210 140 L210 205 L196 210 L188 250 L180 290 M210 205 L224 210 L232 250 L240 290'
+  };
+  // obs.: a figura está de frente, então a mão esquerda dela fica à direita da tela
+  const d = pathsD[k], flow = mA >= 0.5 && !drTrip, w = Math.min(14, 3 + Math.log10(Math.max(mA, 1)) * 4);
+  let s = `<rect x="0" y="300" width="420" height="30" style="fill:var(--grid)"/>`;
+  if (P.feet) { const c = +$('calc').value; s += c === 0 ? `<ellipse cx="210" cy="305" rx="110" ry="8" fill="#64b5f6" opacity=".5"/>` : c >= 5000 ? `<rect x="164" y="286" width="34" height="${c > 5000 ? 18 : 10}" rx="4" fill="${c > 5000 ? '#fdd835' : '#5d4037'}"/><rect x="222" y="286" width="34" height="${c > 5000 ? 18 : 10}" rx="4" fill="${c > 5000 ? '#fdd835' : '#5d4037'}"/>` : ''; }
+  // fonte: fio energizado tocado pela(s) mão(s)
+  const hands = k === 'mm' ? ['lh'] : k === 'ep' ? ['rh'] : k === 'dp' ? ['lh'] : ['lh', 'rh'];
+  hands.forEach(h => { const [x, y] = H[h], left = x < 210; s += `<path d="M${left ? 10 : 410} 40 H${left ? 60 : 360} V${y} H${x + (left ? -10 : 10)}" fill="none" stroke="#e53935" stroke-width="4"/>`; });
+  s += `<rect x="${hands[0] === 'rh' ? 330 : 30}" y="22" width="60" height="30" rx="6" style="fill:var(--panel);stroke:#e53935"/>${T(hands[0] === 'rh' ? 360 : 60, 42, $('v').value + ' V', '#e53935', 'middle', 12, 700)}`;
+  if (dr) s += `<rect x="${hands[0] === 'rh' ? 260 : 100}" y="25" width="56" height="26" rx="5" style="fill:var(--panel);stroke:${drTrip ? 'var(--tan)' : 'var(--sin)'}" stroke-width="2"/>${T(hands[0] === 'rh' ? 288 : 128, 43, drTrip ? 'DR ✕' : 'DR', drTrip ? 'var(--tan)' : 'var(--sin)', 'middle', 11, 800)}`;
+  if (k === 'mm') s += `<path d="M310 175 H360 V300" fill="none" style="stroke:var(--muted)" stroke-width="4"/>${T(368, 250, 'massa aterrada', 'var(--muted)', 'start', 10)}`;
+  s += fig;
+  if (!drTrip || mA < 0.5) s += `<path id="bp" d="${d}" fill="none" stroke="none"/><path d="${d}" fill="none" style="stroke:${col}" stroke-width="${w}" stroke-opacity="${flow ? .55 : .15}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const dur = Math.max(.35, 5 / Math.max(mA, 1));
+  if (flow) for (let n = 0; n < 10; n++) s += `<circle r="3.5" fill="#fff"><animateMotion dur="${dur}s" begin="-${dur * n / 10}s" repeatCount="indefinite"><mpath href="#bp"/></animateMotion></circle>`;
+  const crosses = k !== 'mm' || true, bad = z === 3 && !drTrip;
+  s += `<path d="M210 128 c-12 -14 -26 0 -14 12 l14 12 l14 -12 c12 -12 -2 -26 -14 -12z" fill="${bad ? '#ff1744' : '#e57373'}">${bad ? '<animateTransform attributeName="transform" type="translate" values="0 0;1 -1;-1 1;1 1;0 0" dur=".12s" repeatCount="indefinite"/>' : ''}</path>`;
+  if (z >= 2 && flow) s += T(210, 22, z === 3 ? '⚠ FIBRILAÇÃO' : 'músculos contraídos', col, 'middle', 13, 800);
+  if (drTrip) s += T(210, 22, '✔ DR desligou a alimentação', 'var(--sin)', 'middle', 13, 800);
+  $('body').innerHTML = s + T(210, 322, `${fmt(mA, 1)} mA pelo percurso ${P.n}`, 'var(--muted)', 'middle', 11);
 }
 
-function drawZones(mA, ms, z) {
+function drawEq(V, P, Rm, Rp, Rpe, Rc, I) {
+  const parts = P.feet ? [['pele (mão)', Rm], ['interna', P.Ri], ['pele (pés)', Rpe], ['calçado/piso', Rc]] : [['pele (mão)', Rm], ['interna', P.Ri], ['pele (mão)', Rp]];
+  const tot = parts.reduce((a, p) => a + p[1], 0);
+  let s = T(10, 20, `circuito equivalente: R total = ${fmt(tot, 0)} Ω`, 'var(--muted)', 'start', 11, 700), x = 10;
+  parts.forEach(([n, r], i) => {
+    const w = Math.max(40, Math.log10(r + 10) / Math.log10(tot + 10) * 400 * (Math.log10(r + 10) / parts.reduce((a, p) => a + Math.log10(p[1] + 10), 0)) * 1.0);
+    const ww = 400 * Math.log10(r + 10) / parts.reduce((a, p) => a + Math.log10(p[1] + 10), 0);
+    s += `<rect x="${x}" y="35" width="${ww - 4}" height="30" rx="5" style="fill:${['#ff9800', '#e57373', '#ff9800', '#90a4ae'][i]};fill-opacity:.35;stroke:${['#ff9800', '#e57373', '#ff9800', '#90a4ae'][i]}"/>` + T(x + ww / 2 - 2, 55, fmt(r, 0) + ' Ω', 'var(--text)', 'middle', 11, 700) + T(x + ww / 2 - 2, 82, n, 'var(--muted)', 'middle', 10);
+    x += ww;
+  });
+  s += T(210, 108, `${V} V ÷ ${fmt(tot, 0)} Ω = ${fmt(I, 1)} mA`, 'var(--first)', 'middle', 12, 700);
+  $('eq').innerHTML = s;
+}
+
+function drawZones(mA, ms, z, dr) {
   let s = '';
   const poly = c => c.map(([a, t]) => `${lx(a)},${ly(t)}`).join(' ');
   // fills
@@ -89,5 +148,5 @@ function drawMeasure() {
 }
 $('ml').innerHTML = M.map(([k, n, t]) => `<button data-k="${k}"><b>${n}</b><small>${t.split('.')[0]}.</small></button>`).join('');
 $('ml').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mk = b.dataset.k; drawMeasure(); } });
-['v', 'pele', 'perc', 't'].forEach(k => $(k).addEventListener('input', sim));
+['v', 'pele', 'perc', 'calc', 't', 'dr'].forEach(k => $(k).addEventListener('input', sim));
 sim(); drawMeasure();

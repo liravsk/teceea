@@ -6,15 +6,18 @@
 <section class="panel">
   <div class="eyebrow">CORRENTE PELO CORPO</div><h1>Simulador de choque</h1>
   <div class="fields" style="grid-template-columns:1fr 1fr">
-    <label class="field">Tensão de contato (V)<select id="v"><option value="12">12 V (extrabaixa tensão)</option><option value="50">50 V (limite EBT em CA)</option><option value="127">127 V</option><option value="220" selected>220 V</option><option value="380">380 V</option></select></label>
-    <label class="field">Condição da pele<select id="pele"><option value="3000">Seca (≈ 3000 Ω)</option><option value="1000" selected>Úmida (≈ 1000 Ω)</option><option value="500">Molhada / imersa (≈ 500 Ω)</option></select></label>
-    <label class="field">Percurso da corrente<select id="perc"><option value="1">Mão → mão</option><option value="1.0">Mão → pés</option><option value="0.8">Mão → peito (passa pelo coração)</option></select></label>
-    <label class="field">Tempo de exposição: <output id="to">0,5 s</output><input type="range" id="t" min="0.01" max="3" step="0.01" value="0.5" style="margin:8px 0"></label>
+    <label class="field">Tensão de contato<select id="v"><option value="12">12 V (extrabaixa tensão)</option><option value="50">50 V (limite EBT em CA)</option><option value="127">127 V</option><option value="220" selected>220 V</option><option value="380">380 V</option></select></label>
+    <label class="field">Condição da pele<select id="pele"><option value="1500">Seca</option><option value="500" selected>Úmida (suor)</option><option value="100">Molhada</option></select></label>
+    <label class="field">Percurso da corrente<select id="perc"><option value="mm">Mão → mão</option><option value="ep" selected>Mão esquerda → pés</option><option value="dp">Mão direita → pés</option><option value="ap">Duas mãos → pés</option></select></label>
+    <label class="field" id="calf">Calçado / piso<select id="calc"><option value="0">Descalço em piso molhado</option><option value="1000" selected>Descalço em piso seco</option><option value="5000">Sapato comum</option><option value="200000">Bota isolante (EPI)</option></select></label>
+    <label class="field">Tempo de contato: <output id="to">0,5 s</output><input type="range" id="t" min="0.01" max="3" step="0.01" value="0.5" style="margin:8px 0"></label>
+    <label class="field" style="flex-direction:row;align-items:center;gap:8px;margin-top:18px"><input type="checkbox" id="dr" style="width:18px;height:18px;accent-color:#0e9a69"> Circuito protegido por DR 30 mA</label>
   </div>
-  <svg id="body" class="viz" viewBox="0 0 420 300" style="margin:10px 0"></svg>
+  <svg id="body" class="viz" viewBox="0 0 420 330" style="margin:10px 0"></svg>
   <div class="big-result" id="res"></div>
+  <svg id="eq" class="viz" viewBox="0 0 420 120" style="margin:10px 0"></svg>
   <ol class="steps-list" id="steps"></ol>
-  <p class="hint">Valores aproximados para corrente alternada 60 Hz (IEC 60479), apenas para fins didáticos. A resistência do corpo varia muito com a tensão, a área de contato e a umidade.</p>
+  <p class="hint">Valores aproximados para corrente alternada 60 Hz (IEC 60479), apenas para fins didáticos. O <b>fator de coração</b> converte a corrente de cada percurso na corrente equivalente mão esquerda → pés, que é a referência das zonas do gráfico.</p>
 </section>
 <section class="panel">
   <div class="eyebrow">EFEITOS FISIOLÓGICOS</div><h1>Corrente × tempo</h1>
