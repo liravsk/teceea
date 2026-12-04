@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dispositivos de proteção — Instalações Elétricas I</title><link rel="stylesheet" href="../../trigonometria/style.css"><script src="../../theme.js"></script>
+<style>.brk{cursor:pointer}.circ{display:grid;grid-template-columns:1.3fr 2fr .8fr;gap:10px;align-items:center;font-size:.85rem;margin:6px 0}.circ output{font-variant-numeric:tabular-nums}.btn{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;cursor:pointer;font:inherit;font-size:.88rem}.btn:hover{border-color:var(--first)}</style></head>
+<body><header class="topbar"><a href="../" class="brand">⚡ <span>instalações</span></a><span>DTM, DR, DPS e quadros de distribuição</span></header>
+<main class="tool">
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">DISJUNTOR TERMOMAGNÉTICO (DTM)</div><h1>Curvas de disparo B, C e D</h1>
+  <div class="seg" id="curve" style="margin:10px 0"><button data-v="B">Curva B</button><button data-v="C" class="on">Curva C</button><button data-v="D">Curva D</button></div>
+  <div class="fields" style="grid-template-columns:1fr 1fr">
+    <label class="field">Corrente nominal Iₙ (A)<select id="in"><option>10</option><option selected>16</option><option>20</option><option>25</option><option>32</option><option>40</option></select></label>
+    <label class="field">Corrente no circuito: <output id="io"></output><input type="range" id="i" min="0" max="2.6" step="0.005" value="0.4" style="margin:8px 0"></label>
+  </div>
+  <svg id="tc" class="viz" viewBox="0 0 420 330" style="margin:10px 0"></svg>
+  <div class="big-result" id="tres"></div>
+  <ol class="steps-list" id="tsteps"></ol>
+</section>
+<section class="panel">
+  <div class="eyebrow">OS TRÊS DISPOSITIVOS</div><h1>O que cada um protege</h1>
+  <ol class="steps-list">
+    <li><b style="color:var(--first)">DTM — disjuntor termomagnético:</b> protege os <b>condutores</b> contra sobrecarga (disparo térmico, por bimetal, lento) e curto-circuito (disparo magnético, por bobina, instantâneo). Escolha: I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>Z</sub>.</li>
+    <li><b style="color:var(--sin)">DR — dispositivo diferencial residual:</b> protege as <b>pessoas</b> contra choque. Compara a corrente que vai pela fase com a que volta pelo neutro; se a diferença (fuga para a terra) passar de 30 mA, desliga. Obrigatório em banheiros, cozinhas, áreas de serviço e externas.</li>
+    <li><b style="color:var(--reduction)">DPS — dispositivo de proteção contra surtos:</b> protege os <b>equipamentos</b> contra sobretensões transitórias (descargas atmosféricas, manobras). Desvia o surto para o terra. Ligado entre fase/neutro e o barramento de proteção.</li>
+  </ol>
+  <p class="hint"><b>Curva B</b> (3–5 I<sub>n</sub>): cargas resistivas, circuitos longos. <b>Curva C</b> (5–10 I<sub>n</sub>): uso geral, residencial e comercial, cargas com pequena corrente de partida. <b>Curva D</b> (10–20 I<sub>n</sub>): motores e transformadores com alta corrente de partida.</p>
+</section>
+</div>
+<section class="panel" id="quadro" style="margin-top:17px">
+  <div class="eyebrow">AULA PRÁTICA · 19/11</div><h1>Simulador de quadro de distribuição</h1>
+  <div class="tool-2col">
+    <div>
+      <div id="circs"></div>
+      <label class="field" style="margin-top:10px">Fuga à terra (ex.: pessoa tocando a fase no circuito 2): <output id="fo">0 mA</output><input type="range" id="fuga" min="0" max="60" value="0" style="margin:8px 0"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="sc">💥 Curto-circuito no circuito 2</button><button class="btn" id="surge">⚡ Surto (raio)</button><button class="btn" id="reset">↺ Rearmar tudo</button></div>
+      <ol class="steps-list" id="qlog"></ol>
+    </div>
+    <svg id="qd" class="viz" viewBox="0 0 440 420"></svg>
+  </div>
+</section>
+</main>
+<footer>Instalações Elétricas I • Técnico em Eletroeletrônica</footer>
+<script src="../../shared/common.js"></script><script src="script.js"></script></body></html>

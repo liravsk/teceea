@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comandos de iluminação — Instalações Elétricas I</title><link rel="stylesheet" href="../../trigonometria/style.css"><script src="../../theme.js"></script>
+<style>.sw{cursor:pointer}.sw:hover rect.hit{fill-opacity:.12}.live{stroke-dasharray:10 8;animation:flow .6s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0}.lg i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:5px}</style></head>
+<body><header class="topbar"><a href="../" class="brand">⚡ <span>instalações</span></a><span>Diagramas elétricos e comandos de iluminação</span></header>
+<main class="tool">
+<section class="panel">
+  <div class="eyebrow">DIAGRAMA MULTIFILAR INTERATIVO</div><h1 id="title">Interruptor simples</h1>
+  <div class="seg" id="mode" style="margin:10px 0"><button data-v="simples" class="on">Simples + tomada</button><button data-v="paralelo">Paralelo (three-way)</button><button data-v="intermediario">Intermediário (four-way)</button><button data-v="intermediario2">2 intermediários</button></div>
+  <p class="hint" style="margin:4px 0">👆 Clique nos interruptores para acionar a lâmpada. Os condutores energizados ficam animados.</p>
+  <svg id="multi" class="viz" viewBox="0 0 900 380"></svg>
+  <div class="lg"><span><i style="background:#e53935"></i>Fase</span><span><i style="background:#64b5f6"></i>Neutro</span><span><i style="background:#fdd835"></i>Retorno</span><span><i style="background:#ff9800"></i>Retornos entre interruptores</span><span><i style="background:#43a047"></i>Proteção (PE)</span></div>
+  <div class="tool-2col" style="margin-top:12px">
+    <div><div class="eyebrow">TABELA-VERDADE</div><div id="truth" style="overflow-x:auto"></div></div>
+    <div><div class="eyebrow">DIAGRAMA UNIFILAR (PLANTA)</div><svg id="uni" class="viz" viewBox="0 0 440 260" style="margin-top:8px"></svg></div>
+  </div>
+  <ol class="steps-list" id="steps"></ol>
+</section>
+<section class="panel" id="automaticos" style="margin-top:17px">
+  <div class="eyebrow">AULA PRÁTICA · 22/10</div><h1>Relé fotoelétrico e sensor de presença</h1>
+  <div class="seg" id="amode" style="margin:10px 0"><button data-v="foto" class="on">Relé fotoelétrico</button><button data-v="pres">Sensor de presença</button></div>
+  <div class="fields" style="grid-template-columns:1fr 1fr 1fr">
+    <label class="field">Luz ambiente: <output id="luxo"></output><input type="range" id="lux" min="0" max="100" value="70" style="margin:8px 0"></label>
+    <label class="field" id="tf">Temporização: <output id="tmo">10 s</output><input type="range" id="tm" min="3" max="30" value="10" style="margin:8px 0"></label>
+    <div class="field" id="pf">Movimento<button id="walk" class="seg" style="padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;font:inherit">🚶 Pessoa passa</button></div>
+  </div>
+  <svg id="auto" class="viz" viewBox="0 0 900 260" style="margin-top:12px"></svg>
+  <ol class="steps-list" id="asteps"></ol>
+</section>
+</main>
+<footer>Instalações Elétricas I • Técnico em Eletroeletrônica</footer>
+<script src="../../shared/common.js"></script><script src="script.js"></script></body></html>

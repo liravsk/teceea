@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Condutores — Instalações Elétricas I</title><link rel="stylesheet" href="../../trigonometria/style.css"><script src="../../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">⚡ <span>instalações</span></a><span>Condutores e isolantes: dimensionamento</span></header>
+<main class="tool">
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">DIMENSIONAMENTO</div><h1>Seção do condutor</h1>
+  <div class="fields" style="grid-template-columns:1fr 1fr">
+    <label class="field">Tipo de circuito<select id="tipo"><option value="ilum">Iluminação (mín. 1,5 mm²)</option><option value="tug" selected>Tomadas de uso geral (mín. 2,5 mm²)</option><option value="tue">Uso específico, ex.: chuveiro (mín. 2,5 mm²)</option></select></label>
+    <label class="field">Condutores carregados<select id="nc"><option value="2">2 (F+N ou F+F)</option><option value="3">3 (trifásico)</option></select></label>
+    <label class="field">Potência (W)<input id="pw" value="2200" inputmode="decimal"></label>
+    <label class="field">Tensão (V)<input id="v" value="220" inputmode="decimal"></label>
+    <label class="field">Comprimento do circuito (m)<input id="L" value="25" inputmode="decimal"></label>
+    <label class="field">Queda de tensão máxima (%)<input id="dv" value="4" inputmode="decimal"></label>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="big-result" id="res"></div>
+  <ol class="steps-list" id="steps"></ol>
+  <p class="hint">Valores simplificados da NBR 5410: cobre, isolação PVC 70 °C, método de instalação B1 (eletroduto embutido), 30 °C, sem fatores de agrupamento. ρ do cobre = 0,0172 Ω·mm²/m.</p>
+</section>
+<section class="panel">
+  <div class="eyebrow">SEÇÕES NOMINAIS</div><h1>Bitolas e capacidade</h1>
+  <svg id="sec" class="viz" viewBox="0 0 420 250" style="margin:6px 0 12px"></svg>
+  <div class="eyebrow" style="margin-top:14px">IDENTIFICAÇÃO POR CORES</div>
+  <svg id="cores" class="viz" viewBox="0 0 420 150" style="margin:8px 0 12px"></svg>
+  <p class="hint">Neutro: <b>azul-claro</b>. Proteção (PE): <b>verde-amarelo</b> ou verde. Fase e retorno: demais cores (preto, vermelho, branco, cinza…), nunca as reservadas ao neutro e ao PE. Isolação: camada que impede o contato com a parte viva; cobertura: camada externa de proteção mecânica.</p>
+</section>
+</div>
+<section class="panel" id="regime" style="margin-top:17px">
+  <div class="eyebrow">AULA PRÁTICA · 20/08</div><h1>Regime permanente, sobrecarga e curto-circuito</h1>
+  <div class="fields" style="grid-template-columns:1fr 2fr">
+    <label class="field">Condutor<select id="rs"></select></label>
+    <label class="field">Corrente no circuito: <output id="ro">10 A</output><input type="range" id="ri" min="0" max="3" step="0.01" value="0.6" style="margin:8px 0"></label>
+  </div>
+  <svg id="heat" class="viz" viewBox="0 0 840 200" style="margin:12px 0"></svg>
+  <ol class="steps-list" id="rsteps"></ol>
+</section>
+</main>
+<footer>Instalações Elétricas I • Técnico em Eletroeletrônica</footer>
+<script src="../../shared/common.js"></script><script src="script.js"></script></body></html>

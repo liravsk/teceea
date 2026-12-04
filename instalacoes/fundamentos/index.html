@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conceitos fundamentais — Instalações Elétricas I</title><link rel="stylesheet" href="../../trigonometria/style.css"><script src="../../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">⚡ <span>instalações</span></a><span>Tensão, corrente, resistência, potência e energia</span></header>
+<main class="tool">
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">LEI DE OHM</div><h1>V = R · I</h1>
+  <div class="seg" id="solve" style="margin:10px 0"><button data-v="I" class="on">Calcular I</button><button data-v="V">Calcular V</button><button data-v="R">Calcular R</button></div>
+  <div class="fields" style="grid-template-columns:1fr 1fr 1fr">
+    <label class="field">Tensão V (volts)<input id="V" value="220" inputmode="decimal"></label>
+    <label class="field">Resistência R (Ω)<input id="R" value="22" inputmode="decimal"></label>
+    <label class="field">Corrente I (ampères)<input id="I" value="10" inputmode="decimal"></label>
+  </div>
+  <div class="err" id="oerr"></div>
+  <svg id="circ" class="viz" viewBox="0 0 420 210" style="margin:6px 0 12px"></svg>
+  <div class="big-result" id="ores"></div>
+  <ol class="steps-list" id="osteps"></ol>
+  <p class="hint"><b>Tensão</b> é a diferença de potencial que "empurra" as cargas (V). <b>Corrente</b> é o fluxo de cargas (A). <b>Resistência</b> é a oposição a esse fluxo (Ω). A potência dissipada em um resistor é P = V·I = R·I² = V²/R.</p>
+</section>
+<section class="panel">
+  <div class="eyebrow">POTÊNCIA EM CORRENTE ALTERNADA</div><h1>Triângulo de potências</h1>
+  <div class="seg" id="load" style="margin:10px 0"><button data-v="R" class="on">Resistiva</button><button data-v="L">Indutiva (motor)</button><button data-v="C">Capacitiva</button></div>
+  <div class="fields" style="grid-template-columns:1fr 1fr">
+    <label class="field">Potência ativa P (W)<input id="P" value="1500" inputmode="decimal"></label>
+    <label class="field">Tensão (V)<input id="Vac" value="220" inputmode="decimal"></label>
+  </div>
+  <label class="field" style="margin-top:10px">Fator de potência: <output id="fpo">1,00</output><input type="range" id="fp" min="0.3" max="1" step="0.01" value="1" style="margin:8px 0"></label>
+  <svg id="tri" class="viz" viewBox="0 0 420 220" style="margin:6px 0 12px"></svg>
+  <svg id="wave" class="viz" viewBox="0 0 420 150" style="margin-bottom:12px"></svg>
+  <ol class="steps-list" id="psteps"></ol>
+  <p class="hint"><b>Capacitância</b> armazena energia no campo elétrico e adianta a corrente; <b>indutância</b> armazena no campo magnético e atrasa a corrente. Essa energia vai e volta da fonte: é a potência <b>reativa</b> (var), que não realiza trabalho mas ocupa a capacidade dos condutores.</p>
+</section>
+</div>
+<section class="panel" style="margin-top:17px">
+  <div class="eyebrow">ENERGIA ELÉTRICA</div><h1>E = P · t</h1>
+  <div class="fields" style="grid-template-columns:repeat(4,1fr)">
+    <label class="field">Aparelho<select id="dev"><option value="5500">Chuveiro (5500 W)</option><option value="1000">Micro-ondas (1000 W)</option><option value="150">Geladeira (150 W)</option><option value="9">Lâmpada LED (9 W)</option><option value="100">TV (100 W)</option><option value="1200">Ar-condicionado (1200 W)</option></select></label>
+    <label class="field">Potência (W)<input id="ep" value="5500" inputmode="decimal"></label>
+    <label class="field">Horas por dia<input id="eh" value="0,5" inputmode="decimal"></label>
+    <label class="field">Tarifa (R$/kWh)<input id="et" value="0,85" inputmode="decimal"></label>
+  </div>
+  <svg id="ebar" class="viz" viewBox="0 0 840 90" style="margin:12px 0"></svg>
+  <ol class="steps-list" id="esteps"></ol>
+</section>
+</main>
+<footer>Instalações Elétricas I • Técnico em Eletroeletrônica</footer>
+<script src="../../shared/common.js"></script><script src="script.js"></script></body></html>

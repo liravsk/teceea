@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luminotécnica — Instalações Elétricas I</title><link rel="stylesheet" href="../../trigonometria/style.css"><script src="../../theme.js"></script></head>
+<body><header class="topbar"><a href="../" class="brand">⚡ <span>instalações</span></a><span>Luminotécnica e tipos de lâmpadas</span></header>
+<main class="tool">
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">MÉTODO DOS LUMENS</div><h1>Quantas lâmpadas?</h1>
+  <div class="fields" style="grid-template-columns:1fr 1fr">
+    <label class="field">Ambiente (iluminância NBR ISO/CIE 8995)<select id="amb"><option value="150">Dormitório / sala — 150 lx</option><option value="200">Cozinha / banheiro — 200 lx</option><option value="300">Sala de aula — 300 lx</option><option value="500" selected>Escritório / laboratório — 500 lx</option><option value="750">Desenho técnico — 750 lx</option></select></label>
+    <label class="field">Lâmpada<select id="lamp"></select></label>
+    <label class="field">Comprimento (m)<input id="c" value="6" inputmode="decimal"></label>
+    <label class="field">Largura (m)<input id="l" value="4" inputmode="decimal"></label>
+    <label class="field">Fator de utilização (u)<input id="u" value="0,6" inputmode="decimal"></label>
+    <label class="field">Fator de manutenção (Fm)<input id="fm" value="0,8" inputmode="decimal"></label>
+  </div>
+  <div class="big-result" id="res" style="margin-top:12px"></div>
+  <svg id="room" class="viz" viewBox="0 0 420 300" style="margin:10px 0"></svg>
+  <ol class="steps-list" id="steps"></ol>
+</section>
+<section class="panel">
+  <div class="eyebrow">TIPOS DE LÂMPADAS</div><h1>Comparação</h1>
+  <p class="hint">Mesma iluminação do ambiente ao lado com cada tipo de lâmpada (6 h/dia, 30 dias):</p>
+  <svg id="cmp" class="viz" viewBox="0 0 420 330" style="margin:8px 0"></svg>
+  <div id="tbl" style="overflow-x:auto"></div>
+  <p class="hint"><b>Fluxo luminoso</b> (lm): quantidade de luz emitida. <b>Iluminância</b> (lx = lm/m²): luz que chega à superfície. <b>Eficiência</b> (lm/W): luz por watt consumido. <b>IRC</b>: fidelidade das cores (0–100). <b>Temperatura de cor</b> (K): 2700 K amarelada, 6500 K branca-azulada.</p>
+</section>
+</div>
+</main>
+<footer>Instalações Elétricas I • Técnico em Eletroeletrônica</footer>
+<script src="../../shared/common.js"></script><script src="script.js"></script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choque elétrico — Instalações Elétricas I</title><link rel="stylesheet" href="../../trigonometria/style.css"><script src="../../theme.js"></script>
+<style>.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}.mlist button{text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;font:inherit;font-size:.86rem}.mlist button.on{border-color:var(--first);background:#d27a1f22}.mlist b{display:block;margin-bottom:3px}.mlist small{color:var(--muted)}</style></head>
+<body><header class="topbar"><a href="../" class="brand">⚡ <span>instalações</span></a><span>Choque elétrico e segurança em eletricidade</span></header>
+<main class="tool">
+<div class="tool-2col">
+<section class="panel">
+  <div class="eyebrow">CORRENTE PELO CORPO</div><h1>Simulador de choque</h1>
+  <div class="fields" style="grid-template-columns:1fr 1fr">
+    <label class="field">Tensão de contato (V)<select id="v"><option value="12">12 V (extrabaixa tensão)</option><option value="50">50 V (limite EBT em CA)</option><option value="127">127 V</option><option value="220" selected>220 V</option><option value="380">380 V</option></select></label>
+    <label class="field">Condição da pele<select id="pele"><option value="3000">Seca (≈ 3000 Ω)</option><option value="1000" selected>Úmida (≈ 1000 Ω)</option><option value="500">Molhada / imersa (≈ 500 Ω)</option></select></label>
+    <label class="field">Percurso da corrente<select id="perc"><option value="1">Mão → mão</option><option value="1.0">Mão → pés</option><option value="0.8">Mão → peito (passa pelo coração)</option></select></label>
+    <label class="field">Tempo de exposição: <output id="to">0,5 s</output><input type="range" id="t" min="0.01" max="3" step="0.01" value="0.5" style="margin:8px 0"></label>
+  </div>
+  <svg id="body" class="viz" viewBox="0 0 420 300" style="margin:10px 0"></svg>
+  <div class="big-result" id="res"></div>
+  <ol class="steps-list" id="steps"></ol>
+  <p class="hint">Valores aproximados para corrente alternada 60 Hz (IEC 60479), apenas para fins didáticos. A resistência do corpo varia muito com a tensão, a área de contato e a umidade.</p>
+</section>
+<section class="panel">
+  <div class="eyebrow">EFEITOS FISIOLÓGICOS</div><h1>Corrente × tempo</h1>
+  <svg id="zones" class="viz" viewBox="0 0 420 330" style="margin:10px 0"></svg>
+  <ol class="steps-list">
+    <li><b style="color:var(--sin)">Zona 1</b> — até 0,5 mA: geralmente imperceptível.</li>
+    <li><b style="color:#7fa9ff">Zona 2</b> — percepção e formigamento; normalmente sem efeitos perigosos.</li>
+    <li><b style="color:var(--first)">Zona 3</b> — contrações musculares, dificuldade de respirar, a pessoa pode não conseguir soltar (corrente de "não largar", ≈ 10 mA).</li>
+    <li><b style="color:var(--tan)">Zona 4</b> — risco de fibrilação ventricular, parada cardíaca e queimaduras graves.</li>
+  </ol>
+  <p class="hint">Por isso o DR de alta sensibilidade atua com 30 mA: abaixo do limiar de fibrilação para tempos curtos.</p>
+</section>
+</div>
+<section class="panel" style="margin-top:17px">
+  <div class="eyebrow">MEDIDAS DE CONTROLE (NR-10 / NBR 5410)</div><h1>Como evitar o choque</h1>
+  <div class="mlist" id="ml"></div>
+  <svg id="mviz" class="viz" viewBox="0 0 840 220" style="margin-top:14px"></svg>
+  <p class="hint" id="mtext" style="font-size:.92rem"></p>
+</section>
+</main>
+<footer>Instalações Elétricas I • Técnico em Eletroeletrônica</footer>
+<script src="../../shared/common.js"></script><script src="script.js"></script></body></html>
